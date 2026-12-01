@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import RootLayout from "./RootLayout";
 
@@ -20,7 +20,7 @@ function RouteFallback() {
     </div>
   );
 }
-const load = (element: React.ReactNode) => (
+const load = (element: ReactNode) => (
   <Suspense fallback={<RouteFallback />}>{element}</Suspense>
 );
 

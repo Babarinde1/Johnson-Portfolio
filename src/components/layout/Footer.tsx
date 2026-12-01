@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { GITHUB_URL } from "../../lib/links";
+import MoonlightLightRays from "../ui/MoonlightLightRays";
 
 const links = [
   { to: "/projects", label: "Projects" },
@@ -9,10 +10,10 @@ const links = [
   { to: "/contact", label: "Contact" },
 ];
 
-// Contact email and social links are added once confirmed (blueprint: only confirmed details).
 export default function Footer() {
   return (
     <footer className="site-footer">
+      <MoonlightLightRays />
       <div className="container site-footer__inner">
         <p className="site-footer__name">Johnson Pedia</p>
         <nav aria-label="Footer">
@@ -23,11 +24,15 @@ export default function Footer() {
               </li>
             ))}
             <li>
-              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
             </li>
           </ul>
         </nav>
-        <p className="site-footer__copy">© {new Date().getFullYear()} Babarinde Johnson Omotayo</p>
+        <p className="site-footer__copy">
+          © {new Date().getFullYear()} Babarinde Johnson Omotayo
+        </p>
       </div>
     </footer>
   );

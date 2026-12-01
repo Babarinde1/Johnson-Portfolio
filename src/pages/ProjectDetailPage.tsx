@@ -1,6 +1,8 @@
 import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import Reveal from "../components/motion/Reveal";
+import HaloDriftButton from "../components/ui/HaloDriftButton";
+import MoonlightLightRays from "../components/ui/MoonlightLightRays";
 import { useProjects } from "../features/projects/useProjects";
 import { usePageMeta } from "../lib/usePageMeta";
 
@@ -44,6 +46,7 @@ export default function ProjectDetailPage() {
               >
                 {project.status}
               </span>
+              <span aria-hidden="true">·</span>
               <span>{project.category}</span>
             </div>
             <h1>{project.title}</h1>
@@ -55,14 +58,13 @@ export default function ProjectDetailPage() {
             </ul>
             <div className="hero__actions">
               {project.liveUrl && (
-                <a
-                  className="btn btn--primary"
+                <HaloDriftButton
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   Visit live project <ExternalLink size={16} />
-                </a>
+                </HaloDriftButton>
               )}
               {project.repositoryUrl && (
                 <a
@@ -81,13 +83,15 @@ export default function ProjectDetailPage() {
       <section className="container case-study">
         <Reveal>
           <div className={`case-art project-card__art--${project.slug}`}>
-            {project.coverImageUrl && (
+            {project.coverImageUrl ? (
               <img
                 className="case-art__img"
                 src={project.coverImageUrl}
                 alt=""
                 loading="lazy"
               />
+            ) : (
+              <MoonlightLightRays />
             )}
             <div className="case-art__orb" />
             <span className="label">

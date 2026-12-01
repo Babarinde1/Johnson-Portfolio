@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
-import ProjectCard from "../components/ui/ProjectCard";
+import { ArrowUpRight, Search } from "lucide-react";
+import HaloDriftButton from "../components/ui/HaloDriftButton";
+import InteriorGlitchGallery from "../components/ui/InteriorGlitchGallery";
+import MoonlightLightRays from "../components/ui/MoonlightLightRays";
 import Reveal from "../components/motion/Reveal";
 import { useProjects } from "../features/projects/useProjects";
 import { usePageMeta } from "../lib/usePageMeta";
@@ -77,11 +79,7 @@ export default function ProjectsPage() {
           </label>
         </div>
         {filtered.length ? (
-          <div className="project-grid">
-            {filtered.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} index={index} />
-            ))}
-          </div>
+          <InteriorGlitchGallery projects={filtered} />
         ) : (
           <div className="empty-state">
             <h2>No matching projects</h2>
@@ -98,6 +96,7 @@ export default function ProjectsPage() {
           </div>
         )}
         <aside className="github-cta">
+          <MoonlightLightRays />
           <div>
             <h2>More code on GitHub</h2>
             <p>
@@ -105,14 +104,13 @@ export default function ProjectsPage() {
               profile.
             </p>
           </div>
-          <a
-            className="btn btn--ghost"
+          <HaloDriftButton
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Browse GitHub
-          </a>
+            Browse GitHub <ArrowUpRight size={16} />
+          </HaloDriftButton>
         </aside>
       </section>
     </div>

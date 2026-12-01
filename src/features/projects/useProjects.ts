@@ -1,19 +1,34 @@
 import { useEffect, useState } from "react";
-import { projects as staticProjects, type Project, type ProjectStatus } from "./project.data";
-import { cmsConfigured, fetchPublishedProjects, type CmsProject } from "../../lib/supabase-rest";
+import {
+  projects as staticProjects,
+  type Project,
+  type ProjectStatus,
+} from "./project.data";
+import {
+  cmsConfigured,
+  fetchPublishedProjects,
+  type CmsProject,
+} from "../../lib/supabase-rest";
 import { safeHttpUrl } from "../../lib/safeUrl";
 
 // Source of truth: published rows from Supabase. If the CMS is not configured,
 // unreachable, or has no published rows yet, the static list is used so the
 // site is never empty.
-const STATUSES: ProjectStatus[] = ["Live", "Completed", "Research", "In Progress"];
+const STATUSES: ProjectStatus[] = [
+  "Live",
+  "Completed",
+  "Research",
+  "In Progress",
+];
 
 function fromCms(row: CmsProject): Project {
   return {
     slug: row.slug,
     title: row.title,
     category: row.category,
-    status: STATUSES.includes(row.status as ProjectStatus) ? (row.status as ProjectStatus) : "In Progress",
+    status: STATUSES.includes(row.status as ProjectStatus)
+      ? (row.status as ProjectStatus)
+      : "In Progress",
     summary: row.summary,
     description: row.description,
     technologies: row.technologies ?? [],
@@ -47,8 +62,15 @@ export function useProjects() {
   const [loaded, setLoaded] = useState(cache !== null || !cmsConfigured());
   useEffect(() => {
     let active = true;
-    load().then((list) => { if (active) { setProjects(list); setLoaded(true); } });
-    return () => { active = false; };
+    load().then((list) => {
+      if (active) {
+        setProjects(list);
+        setLoaded(true);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
   return { projects, loaded };
 }

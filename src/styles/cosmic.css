@@ -1,256 +1,279 @@
-/* Night-sky look: deep navy base, warm glow, cool-white glass.
-   Delete this file and its @import in global.css to return to the teal theme. */
+/* Editorial Graph-Paper Atmosphere: warm zine paper gridlines, obsidian contrast bands, crimson focus accents. */
 :root {
-  --color-bg: #0a0f1c;
-  --color-bg-raised: #111a2b;
-  --color-bg-band: #121a2e;
-  --color-border: rgba(190, 210, 245, 0.14);
-  --glass-fill: linear-gradient(
-    145deg,
-    rgba(190, 210, 255, 0.08),
-    rgba(190, 210, 255, 0.02)
-  );
-  --glass-fill-hover: linear-gradient(
-    145deg,
-    rgba(190, 210, 255, 0.12),
-    rgba(190, 210, 255, 0.035)
-  );
-  --glass-border: rgba(190, 210, 245, 0.17);
-  --glass-border-hover: rgba(255, 200, 140, 0.38);
+  --tech-cyan: #e62020;
+  --tech-blue: #111114;
+  --tech-violet: #c41616;
+  --tech-glow:
+    0 12px 32px rgba(17, 17, 20, 0.06), 0 2px 6px rgba(17, 17, 20, 0.04);
 }
+
 body {
   background:
     radial-gradient(
-      58rem 40rem at 82% 8%,
-      rgba(255, 150, 50, 0.11),
+      52rem 36rem at 86% -4%,
+      rgba(230, 32, 32, 0.055),
       transparent 62%
     ),
     radial-gradient(
-      60rem 44rem at 0% 100%,
-      rgba(45, 75, 150, 0.24),
+      46rem 34rem at 4% 98%,
+      rgba(17, 17, 20, 0.04),
       transparent 62%
     ),
     var(--color-bg);
   background-attachment: fixed;
 }
-.site-header {
-  background: rgba(10, 15, 28, 0.94);
-}
-@supports (backdrop-filter: blur(8px)) {
-  .site-header {
-    background: rgba(10, 15, 28, 0.7);
-  }
-}
-.hero {
-  background: radial-gradient(
-    ellipse at 74% 45%,
-    rgba(255, 140, 40, 0.13),
-    rgba(50, 80, 170, 0.1) 38%,
-    transparent 62%
-  );
-}
-.hero-visual__halo {
-  background: radial-gradient(
-    circle,
-    rgba(110, 140, 255, 0.16),
-    rgba(255, 175, 90, 0.05) 48%,
-    transparent 70%
-  );
-}
-.page-hero {
-  background: radial-gradient(
-    ellipse at 78% 20%,
-    rgba(255, 150, 50, 0.1),
-    rgba(50, 80, 170, 0.1) 40%,
-    transparent 65%
-  );
-}
-.intro-section,
-.contact-band {
-  background: rgba(18, 26, 46, 0.45);
-}
-.skills-section {
-  background: linear-gradient(
-    180deg,
-    rgba(18, 26, 46, 0.5),
-    rgba(10, 15, 28, 0.05)
-  );
-}
-.values-section {
-  background: rgba(18, 26, 46, 0.3);
-}
-.site-footer {
-  background: rgba(10, 15, 28, 0.6);
-}
 
-/* Phase 14: aurora-tech visual layer — restrained HUD grid, luminous edges,
-   and tactile motion without sacrificing text contrast or mobile performance. */
-:root {
-  --tech-cyan: #78e5f2;
-  --tech-blue: #7398ff;
-  --tech-violet: #a58cff;
-  --tech-glow:
-    0 0 28px rgba(120, 229, 242, 0.12), 0 0 64px rgba(115, 152, 255, 0.08);
-}
+/* Crisp architectural graph-paper gridlines across the canvas */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.17;
+  opacity: 0.9;
   background-image:
-    linear-gradient(rgba(120, 229, 242, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 229, 242, 0.1) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
+    linear-gradient(rgba(17, 17, 20, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 20, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
-body::after {
-  content: "";
-  position: fixed;
-  inset: -25%;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.48;
-  background: radial-gradient(
-    ellipse at 52% 38%,
-    rgba(65, 116, 210, 0.1),
-    transparent 42%
-  );
-  animation: tech-atmosphere 24s ease-in-out infinite alternate;
-}
-@keyframes tech-atmosphere {
-  from {
-    transform: translate3d(-1.5%, -1%, 0) scale(1);
-  }
-  to {
-    transform: translate3d(1.5%, 1%, 0) scale(1.05);
-  }
-}
+
 .site-shell {
   isolation: isolate;
 }
 .site-header {
-  border-bottom-color: rgba(120, 229, 242, 0.18);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+  background: rgba(242, 240, 235, 0.94);
+  border-bottom-color: rgba(17, 17, 20, 0.14);
+  box-shadow: 0 4px 20px rgba(17, 17, 20, 0.04);
 }
-.wordmark svg {
-  filter: drop-shadow(0 0 8px rgba(120, 229, 242, 0.28));
+@supports (backdrop-filter: blur(8px)) {
+  .site-header {
+    background: rgba(242, 240, 235, 0.85);
+  }
 }
+
 .site-nav a:not(.btn)[aria-current="page"] {
-  border-bottom-color: var(--tech-cyan);
+  border-bottom-color: var(--brand-crimson);
 }
+
+.hero {
+  background: transparent;
+}
+.page-hero {
+  background: transparent;
+}
+.intro-section,
+.contact-band {
+  background: var(--color-bg-band);
+  color: var(--color-text-inverse);
+}
+.skills-section {
+  background: rgba(255, 255, 255, 0.36);
+}
+.values-section {
+  background: rgba(17, 17, 20, 0.035);
+}
+.site-footer {
+  background: var(--color-bg-band);
+  color: var(--color-text-inverse);
+}
+
 .hero::after,
 .page-hero::after {
   content: "";
   position: absolute;
-  inset: auto 8% 0;
+  inset: auto 0 0;
   height: 1px;
   pointer-events: none;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(120, 229, 242, 0.35),
-    rgba(165, 140, 255, 0.3),
+    rgba(17, 17, 20, 0.2),
+    rgba(230, 32, 32, 0.35),
+    rgba(17, 17, 20, 0.2),
     transparent
   );
 }
+
 .project-card,
 .focus-card,
 .contact-panel,
 .resume-callout,
-.case-art {
+.lab-row,
+.resume-entry,
+.resume-simple-row {
   position: relative;
   overflow: hidden;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    var(--tech-glow),
-    0 18px 48px rgba(0, 0, 0, 0.2);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    var(--tech-glow);
   transition:
-    transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 0.3s ease,
-    box-shadow 0.38s ease,
-    background 0.3s ease;
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s ease,
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.26s ease;
 }
-.project-card::before,
-.focus-card::before,
-.contact-panel::before,
-.resume-callout::before {
+
+/* Cursor-tracking spotlight sheen + bottom crimson accent sweep for standard cards */
+.interactive-card::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(120, 229, 242, 0.08) 48%,
-    transparent 72%
+  background: radial-gradient(
+    26rem circle at var(--card-mx, 50%) var(--card-my, 50%),
+    rgba(230, 32, 32, 0.085),
+    rgba(230, 32, 32, 0.025) 38%,
+    transparent 68%
   );
-  transform: translateX(-65%);
-  transition: opacity 0.25s ease;
+  transition: opacity 0.28s ease;
 }
-.project-card:hover::before,
-.focus-card:hover::before,
-.contact-panel:hover::before,
-.resume-callout:hover::before {
+.interactive-card:hover::before {
   opacity: 1;
-  animation: tech-sheen 0.9s ease both;
 }
-@keyframes tech-sheen {
-  to {
-    transform: translateX(65%);
-  }
+.interactive-card::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2.5px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--brand-crimson),
+    #ff4d4d 65%,
+    rgba(230, 32, 32, 0.45)
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.project-card:hover,
-.focus-card:hover,
-.contact-panel:hover {
-  transform: translateY(-5px);
-  border-color: rgba(120, 229, 242, 0.38);
+.interactive-card:hover::after {
+  transform: scaleX(1);
+}
+
+.project-card.interactive-card:hover,
+.focus-card.interactive-card:hover,
+.resume-callout.interactive-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-ink);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 0 0 1px rgba(120, 229, 242, 0.08),
-    0 22px 64px rgba(0, 0, 0, 0.28),
-    0 0 34px rgba(120, 229, 242, 0.09);
+    0 24px 48px rgba(17, 17, 20, 0.12),
+    0 0 0 1px rgba(17, 17, 20, 0.06);
 }
+.contact-panel.interactive-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-ink);
+  box-shadow:
+    0 22px 46px rgba(17, 17, 20, 0.11),
+    0 0 0 1px rgba(17, 17, 20, 0.06);
+}
+.lab-row.interactive-card:hover,
+.resume-entry.interactive-card:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+  border-color: var(--color-ink);
+  box-shadow: 0 16px 34px rgba(17, 17, 20, 0.09);
+}
+.resume-simple-row.interactive-card:hover {
+  transform: translateX(4px);
+  background: #ffffff;
+  border-color: var(--color-ink);
+  box-shadow: 0 10px 24px rgba(17, 17, 20, 0.07);
+}
+
+/* Internal artwork, orb, wireframe, icon, and tag micro-transitions */
+.project-card.interactive-card .project-card__img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card.interactive-card:hover .project-card__img {
+  transform: scale(1.05);
+}
+.project-card.interactive-card .project-card__orb {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+}
+.project-card.interactive-card:hover .project-card__orb {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 52px rgba(230, 32, 32, 0.48),
+    inset 0 0 26px rgba(255, 255, 255, 0.2);
+}
+.project-card.interactive-card .project-card__art::before,
+.project-card.interactive-card .project-card__art::after {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+.project-card.interactive-card:hover .project-card__art::before {
+  transform: rotate(32deg) scale(1.03);
+  border-color: rgba(247, 245, 240, 0.32);
+}
+.project-card.interactive-card:hover .project-card__art::after {
+  transform: rotate(-36deg) scale(1.04);
+  border-color: rgba(255, 77, 77, 0.65);
+}
+.project-card.interactive-card .tag-list li {
+  transition:
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card.interactive-card:hover .tag-list li {
+  border-color: rgba(230, 32, 32, 0.35);
+  background: #ffffff;
+}
+
+.focus-card__icon,
+.contact-panel__icon {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+.focus-card.interactive-card:hover .focus-card__icon,
+.contact-panel.interactive-card:hover .contact-panel__icon {
+  transform: scale(1.07) rotate(-4deg);
+  background: var(--brand-crimson);
+  border-color: var(--brand-crimson);
+  box-shadow: 0 10px 22px rgba(230, 32, 32, 0.28);
+}
+
 .btn {
   position: relative;
   overflow: hidden;
   transition:
-    transform 0.24s ease,
-    box-shadow 0.28s ease,
-    border-color 0.28s ease,
-    background 0.28s ease;
+    transform 0.22s ease,
+    box-shadow 0.26s ease,
+    border-color 0.26s ease,
+    background 0.26s ease,
+    color 0.26s ease;
 }
 .btn--primary {
-  box-shadow: 0 0 22px rgba(255, 176, 64, 0.12);
+  box-shadow: 0 8px 22px rgba(230, 32, 32, 0.22);
 }
 .btn--primary:hover {
   transform: translateY(-2px);
-  box-shadow:
-    0 8px 28px rgba(255, 176, 64, 0.2),
-    0 0 22px rgba(120, 229, 242, 0.12);
+  box-shadow: 0 12px 28px rgba(17, 17, 20, 0.22);
 }
 .btn--ghost:hover {
-  border-color: rgba(120, 229, 242, 0.42);
-  box-shadow: 0 0 22px rgba(120, 229, 242, 0.08);
-}
-.label {
-  color: #9dbac9;
-}
-.tag-list li,
-.tag {
-  border-color: rgba(120, 229, 242, 0.18);
-}
-.particle-field {
-  opacity: 0.88;
+  border-color: var(--color-ink);
+  box-shadow: 0 6px 18px rgba(17, 17, 20, 0.08);
 }
 
-/* Inbox controls */
+.particle-field {
+  opacity: 0.72;
+}
+
+/* Inbox controls inside Admin workspace */
 .admin-message {
-  border: 1px solid rgba(120, 229, 242, 0.13);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
-  background: rgba(17, 26, 43, 0.56);
+  background: var(--color-paper-bright);
   margin-bottom: 0.75rem;
   transition:
     border-color 0.22s ease,
@@ -258,8 +281,8 @@ body::after {
     background 0.22s ease;
 }
 .admin-message:hover {
-  border-color: rgba(120, 229, 242, 0.32);
-  background: rgba(22, 34, 55, 0.72);
+  border-color: var(--color-ink);
+  background: #ffffff;
   transform: translateY(-2px);
 }
 .admin-message-body {
@@ -273,12 +296,11 @@ body::after {
   flex-shrink: 0;
 }
 .admin-message .icon-button.danger {
-  border-color: rgba(242, 139, 130, 0.28);
+  border-color: rgba(196, 22, 22, 0.35);
 }
 .admin-message .icon-button.danger:hover {
-  background: rgba(242, 139, 130, 0.12);
-  border-color: rgba(242, 139, 130, 0.65);
-  box-shadow: 0 0 18px rgba(242, 139, 130, 0.12);
+  background: rgba(230, 32, 32, 0.1);
+  border-color: var(--brand-crimson);
 }
 .message-read,
 .message-unread {
@@ -289,42 +311,57 @@ body::after {
 .message-read::before,
 .message-unread::before {
   content: "";
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #8fa5b8;
+  background: var(--color-text-muted);
 }
 .message-unread::before {
-  background: var(--tech-cyan);
-  box-shadow: 0 0 10px rgba(120, 229, 242, 0.8);
+  background: var(--brand-crimson);
+  box-shadow: 0 0 8px rgba(230, 32, 32, 0.55);
 }
+
 @media (max-width: 700px) {
+  body {
+    background-attachment: scroll;
+  }
   .admin-message-actions {
     width: 100%;
     justify-content: flex-start;
   }
   body::before {
-    background-size: 48px 48px;
-    opacity: 0.12;
+    background-size: 36px 36px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  body::after {
-    animation: none;
-  }
   .project-card,
   .focus-card,
   .contact-panel,
   .resume-callout,
+  .lab-row,
+  .resume-entry,
+  .resume-simple-row,
   .admin-message,
-  .btn {
+  .btn,
+  .interactive-card::before,
+  .interactive-card::after,
+  .focus-card__icon,
+  .contact-panel__icon {
     transition: none;
   }
   .project-card:hover,
   .focus-card:hover,
   .contact-panel:hover,
+  .resume-callout:hover,
+  .lab-row:hover,
+  .resume-entry:hover,
+  .resume-simple-row:hover,
   .admin-message:hover,
-  .btn--primary:hover {
+  .btn--primary:hover,
+  .focus-card.interactive-card:hover .focus-card__icon,
+  .contact-panel.interactive-card:hover .contact-panel__icon,
+  .project-card.interactive-card:hover .project-card__orb,
+  .project-card.interactive-card:hover .project-card__img {
     transform: none;
   }
 }

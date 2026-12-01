@@ -1,0 +1,6 @@
+{
+  "name": "Johnson Pedia",
+  "description": "Johnson Pedia: AI/ML engineer building language technology, retrieval systems, and computer vision tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

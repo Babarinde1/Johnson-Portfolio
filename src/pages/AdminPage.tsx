@@ -1,35 +1,36 @@
-import { FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import {
+  ExternalLink,
   LockKeyhole,
   LogOut,
   Plus,
+  RefreshCw,
   Save,
   Trash2,
-  RefreshCw,
-  ExternalLink,
 } from "lucide-react";
 import {
-  CmsProject,
-  SiteContent,
-  defaultSiteContent,
+  type CmsProject,
+  type ContactMessage,
+  type SiteContent,
   cmsConfigured,
+  defaultSiteContent,
   deleteCmsProject,
-  getSession,
-  listCmsProjects,
-  saveCmsProject,
-  signIn,
-  signOut,
-  uploadProjectImage,
-  uploadProfileImage,
-  uploadResumePdf,
-  fetchSiteContent,
-  saveSiteContent,
-  ContactMessage,
-  listContactMessages,
-  setContactMessageRead,
   deleteContactMessage,
   fetchAnalytics,
+  fetchSiteContent,
+  getSession,
+  listCmsProjects,
+  listContactMessages,
+  saveCmsProject,
+  saveSiteContent,
+  setContactMessageRead,
+  signIn,
+  signOut,
+  uploadProfileImage,
+  uploadProjectImage,
+  uploadResumePdf,
 } from "../lib/supabase-rest";
+import Navbar from "../components/layout/Navbar";
 import { usePageMeta } from "../lib/usePageMeta";
 import { safeHttpUrl } from "../lib/safeUrl";
 import { invalidateProjectsCache } from "../features/projects/useProjects";
@@ -77,6 +78,9 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [confirmProjectId, setConfirmProjectId] = useState<string | null>(null);
+  const [confirmMessageId, setConfirmMessageId] = useState<string | null>(null);
+
   async function refresh() {
     setLoading(true);
     setError("");
@@ -151,17 +155,12 @@ export default function AdminPage() {
     }
   }
   async function handleDelete(project: CmsProject) {
-    if (
-      !project.id ||
-      !window.confirm(
-        `Permanently delete “${project.title}”? Consider archiving it instead.`,
-      )
-    )
-      return;
+    if (!project.id) return;
     setLoading(true);
     setError("");
     try {
       await deleteCmsProject(project.id);
+      setConfirmProjectId(null);
       setNotice("Project deleted.");
       await refresh();
     } catch (e) {
@@ -218,66 +217,77 @@ export default function AdminPage() {
   }
   if (!session)
     return (
-      <main className="admin-page">
-        <section className="admin-login panel">
-          <div className="admin-mark">
-            <LockKeyhole size={22} />
-          </div>
-          <p className="label">PRIVATE WORKSPACE</p>
-          <h1>Portfolio admin</h1>
-          <p className="muted">
-            Sign in with the administrator account configured in Supabase.
-          </p>
-          {!cmsConfigured() && (
-            <div className="admin-alert">
-              Supabase is not configured yet. Copy `.env.example` to `.env` and
-              add your project URL and anon key.
+      <div className="site-shell">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main" className="site-main admin-page">
+          <section className="admin-login panel">
+            <div className="admin-mark">
+              <LockKeyhole size={22} />
             </div>
-          )}
-          {error && (
-            <div className="admin-alert" role="alert">
-              {error}
-            </div>
-          )}
-          <form onSubmit={handleLogin} className="admin-form">
-            <label>
-              Email
-              <input
-                type="email"
-                autoComplete="username"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </label>
-            <label>
-              Password
-              <input
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </label>
-            <button
-              className="btn btn--primary"
-              disabled={loading || !cmsConfigured()}
-              type="submit"
-            >
-              {loading ? "Signing in…" : "Sign in"}
-            </button>
-          </form>
-          <p className="admin-footnote">
-            Admin sign-up is intentionally disabled in this interface. Create
-            the administrator account through Supabase.
-          </p>
-        </section>
-      </main>
+            <p className="label">PRIVATE WORKSPACE</p>
+            <h1>Portfolio admin</h1>
+            <p className="muted">
+              Sign in with the administrator account configured in Supabase.
+            </p>
+            {!cmsConfigured() && (
+              <div className="admin-alert">
+                Supabase is not configured yet. Copy `.env.example` to `.env` and
+                add your project URL and anon key.
+              </div>
+            )}
+            {error && (
+              <div className="admin-alert" role="alert">
+                {error}
+              </div>
+            )}
+            <form onSubmit={handleLogin} className="admin-form">
+              <label>
+                Email
+                <input
+                  type="email"
+                  autoComplete="username"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </label>
+              <label>
+                Password
+                <input
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </label>
+              <button
+                className="btn btn--primary"
+                disabled={loading || !cmsConfigured()}
+                type="submit"
+              >
+                {loading ? "Signing in…" : "Sign in"}
+              </button>
+            </form>
+            <p className="admin-footnote">
+              Admin sign-up is intentionally disabled in this interface. Create
+              the administrator account through Supabase.
+            </p>
+          </section>
+        </main>
+      </div>
     );
   return (
-    <main className="admin-page">
-      <div className="admin-shell">
+    <div className="site-shell">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main" className="site-main admin-page">
+        <div className="admin-shell">
         <header className="admin-header">
           <div>
             <p className="label">JOHNSON PEDIA / CMS</p>
@@ -403,37 +413,51 @@ export default function AdminPage() {
                     >
                       {m.is_read ? "Mark unread" : "Mark read"}
                     </button>
-                    <button
-                      className="icon-button danger"
-                      type="button"
-                      aria-label={`Delete message from ${m.name}`}
-                      title="Delete message"
-                      onClick={async () => {
-                        if (
-                          !window.confirm(
-                            `Permanently delete the message “${m.subject}” from ${m.name}? This cannot be undone.`,
-                          )
-                        )
-                          return;
-                        setError("");
-                        setNotice("");
-                        try {
-                          await deleteContactMessage(m.id);
-                          setMessages((current) =>
-                            current.filter((item) => item.id !== m.id),
-                          );
-                          setNotice("Message permanently deleted.");
-                        } catch (e) {
-                          setError(
-                            e instanceof Error
-                              ? e.message
-                              : "Could not delete message. Check that migration 008 has been run.",
-                          );
-                        }
-                      }}
-                    >
-                      <Trash2 size={17} />
-                    </button>
+                    {confirmMessageId === m.id ? (
+                      <>
+                        <button
+                          className="btn btn--ghost"
+                          type="button"
+                          onClick={async () => {
+                            setError("");
+                            setNotice("");
+                            try {
+                              await deleteContactMessage(m.id);
+                              setMessages((current) =>
+                                current.filter((item) => item.id !== m.id),
+                              );
+                              setConfirmMessageId(null);
+                              setNotice("Message permanently deleted.");
+                            } catch (e) {
+                              setError(
+                                e instanceof Error
+                                  ? e.message
+                                  : "Could not delete message. Check that migration 008 has been run.",
+                              );
+                            }
+                          }}
+                        >
+                          Confirm delete
+                        </button>
+                        <button
+                          className="btn btn--ghost"
+                          type="button"
+                          onClick={() => setConfirmMessageId(null)}
+                        >
+                          Cancel
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        className="icon-button danger"
+                        type="button"
+                        aria-label={`Delete message from ${m.name}`}
+                        title="Delete message"
+                        onClick={() => setConfirmMessageId(m.id)}
+                      >
+                        <Trash2 size={17} />
+                      </button>
+                    )}
                   </div>
                 </article>
               ))}
@@ -632,7 +656,7 @@ export default function AdminPage() {
             <label className="wide">
               Skills — one per line: Name|Category|Percentage
               <textarea
-                rows={9}
+                rows={7}
                 value={skillsText}
                 onChange={(e) => setSkillsText(e.target.value)}
                 placeholder="Python|Programming|90"
@@ -905,13 +929,34 @@ export default function AdminPage() {
                       <ExternalLink size={15} />
                     </a>
                   )}
-                  <button
-                    className="icon-button danger"
-                    aria-label={`Delete ${project.title}`}
-                    onClick={() => void handleDelete(project)}
-                  >
-                    <Trash2 size={16} />
-                  </button>
+                  {project.id &&
+                    (confirmProjectId === project.id ? (
+                      <>
+                        <button
+                          className="btn btn--ghost"
+                          type="button"
+                          onClick={() => void handleDelete(project)}
+                        >
+                          Confirm delete
+                        </button>
+                        <button
+                          className="btn btn--ghost"
+                          type="button"
+                          onClick={() => setConfirmProjectId(null)}
+                        >
+                          Cancel
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        className="icon-button danger"
+                        type="button"
+                        aria-label={`Delete ${project.title}`}
+                        onClick={() => setConfirmProjectId(project.id!)}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    ))}
                 </div>
               </article>
             ))
@@ -931,5 +976,6 @@ export default function AdminPage() {
         </p>
       </div>
     </main>
+    </div>
   );
 }

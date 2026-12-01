@@ -13,24 +13,32 @@
 
 /* Pointer to the full GitHub profile at the end of the project list */
 .github-cta {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4) var(--space-6);
-  margin-top: var(--space-8);
-  padding: var(--space-6);
-  border: 1px solid var(--glass-border);
+  margin-top: 2.5rem;
+  padding: var(--space-5) var(--space-6);
+  border: 1.5px solid var(--color-ink);
   border-radius: var(--radius-lg);
-  background: var(--glass-fill);
+  background: var(--color-bg-band);
+  color: var(--color-text-inverse);
+}
+.github-cta > :not(.mlr-root) {
+  position: relative;
+  z-index: 1;
 }
 .github-cta h2 {
   margin: 0 0 var(--space-2);
   font-size: var(--text-xl);
+  color: var(--color-text-inverse);
 }
 .github-cta p {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--color-text-inverse-muted);
 }
 
 /* About portrait photo (shown when public/portrait.jpg exists) */

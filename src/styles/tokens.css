@@ -1,43 +1,54 @@
-/* Design tokens. Every colour, size and duration used by the site comes from here. */
+/* Design tokens: editorial paper grid, obsidian ink contrast bands, electric crimson accent, and Syne display typography. */
 :root {
-  /* Brand palette (from the blueprint) */
-  --brand-charcoal-teal: #2c3531;
-  --brand-teal: #116466;
-  --brand-sand: #d9b08c;
-  --brand-amber: #ffcb9a;
-  --brand-mint: #d1e8e2;
+  /* Core editorial palette */
+  --color-ink: #111114;
+  --color-ink-soft: #26272c;
+  --color-paper: #f2f0eb;
+  --color-paper-bright: #faf9f6;
+  --brand-crimson: #e62020;
+  --brand-crimson-hover: #c41616;
+  --brand-crimson-bright: #ff4d4d;
+
+  /* Compatibility aliases for existing tokens */
+  --brand-charcoal-teal: #111114;
+  --brand-teal: #e62020;
+  --brand-sand: #b81919;
+  --brand-amber: #e62020;
+  --brand-mint: #111114;
 
   /* Surfaces */
-  --color-bg: #101715; /* page base */
-  --color-bg-raised: #17211e; /* cards, panels */
-  --color-bg-band: var(
-    --brand-charcoal-teal
-  ); /* hero atmosphere, footer, bands */
-  --color-border: rgba(209, 232, 226, 0.14);
+  --color-bg: var(--color-paper);
+  --color-bg-raised: #ffffff;
+  --color-bg-band: #111114;
+  --color-border: rgba(17, 17, 20, 0.14);
+  --color-border-strong: rgba(17, 17, 20, 0.28);
+  --color-border-inverse: rgba(247, 245, 240, 0.16);
 
   /* Text */
-  --color-text: #f1f6f3;
-  --color-text-muted: #a7b9b2;
-  --color-text-on-amber: #101715;
+  --color-text: #111114;
+  --color-text-muted: #52535a;
+  --color-text-inverse: #f7f5f0;
+  --color-text-inverse-muted: #b4b6be;
+  --color-text-on-amber: #ffffff;
 
-  /* Accents.
-     Deep teal is for fills, borders and backgrounds. On the dark base it is
-     too low-contrast for text, so links use mint and highlights use amber. */
-  --color-accent: var(--brand-teal);
-  --color-highlight: var(--brand-amber);
-  --color-link: var(--brand-mint);
-  --color-link-hover: var(--brand-amber);
+  /* Accents */
+  --color-accent: var(--brand-crimson);
+  --color-highlight: var(--brand-crimson);
+  --color-link: var(--color-ink);
+  --color-link-hover: var(--brand-crimson);
 
   /* Feedback */
-  --color-error: #f28b82;
-  --color-success: #9bd7b0;
+  --color-error: #c41616;
+  --color-success: #16794c;
 
-  /* Fonts: system fallbacks included so text shows before webfonts load */
+  /* Fonts */
   --font-heading:
-    "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    "Syne", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body:
+    "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono:
-    ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    "JetBrains Mono", ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas,
+    monospace;
 
   /* Type scale (fluid) */
   --text-xs: 0.75rem;
@@ -49,11 +60,11 @@
   --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
   --text-display: clamp(2.75rem, 1.7rem + 5vw, 6rem);
 
-  --leading-tight: 1.08;
-  --leading-heading: 1.2;
-  --leading-body: 1.65;
-  --tracking-heading: -0.02em;
-  --tracking-label: 0.08em;
+  --leading-tight: 1.04;
+  --leading-heading: 1.14;
+  --leading-body: 1.68;
+  --tracking-heading: -0.03em;
+  --tracking-label: 0.1em;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -68,8 +79,8 @@
   --space-10: 8rem;
 
   /* Radii */
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
   --radius-lg: 16px;
   --radius-pill: 999px;
 

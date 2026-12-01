@@ -1,10 +1,12 @@
 import { ArrowUpRight, Download, GraduationCap } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Reveal from "../components/motion/Reveal";
-import { usePageMeta } from "../lib/usePageMeta";
-import { useEffect, useState } from "react";
-import { defaultSiteContent, fetchSiteContent } from "../lib/supabase-rest";
+import HaloDriftButton from "../components/ui/HaloDriftButton";
+import { handleCardPointerMove } from "../lib/cardSpotlight";
 import { safeHttpUrl } from "../lib/safeUrl";
+import { defaultSiteContent, fetchSiteContent } from "../lib/supabase-rest";
+import { usePageMeta } from "../lib/usePageMeta";
 
 const RESUME_PDF = "/Johnson-Pedia-Resume.pdf";
 export default function ResumePage() {
@@ -37,39 +39,42 @@ export default function ResumePage() {
         </div>
       </section>
       <section className="container resume-content">
-        <div className="resume-callout">
-          <div>
-            <p className="label">Resume PDF</p>
-            <h2>Keep a copy for later.</h2>
-            <p>
-              {managedResume || __HAS_RESUME__
-                ? "Download the full resume as a PDF."
-                : "A downloadable resume is coming soon. In the meantime, get in touch and I will send it."}
-            </p>
+        <Reveal>
+          <div
+            className="resume-callout interactive-card"
+            onPointerMove={handleCardPointerMove}
+          >
+            <div>
+              <p className="label">Resume PDF</p>
+              <h2>Keep a copy for later.</h2>
+              <p>
+                {managedResume || __HAS_RESUME__
+                  ? "Download the full resume as a PDF."
+                  : "A downloadable resume is coming soon. In the meantime, get in touch and I will send it."}
+              </p>
+            </div>
+            {managedResume ? (
+              <HaloDriftButton
+                href={managedResume}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download PDF <Download size={16} />
+              </HaloDriftButton>
+            ) : __HAS_RESUME__ ? (
+              <HaloDriftButton
+                href={RESUME_PDF}
+                download="Johnson-Pedia-Resume.pdf"
+              >
+                Download PDF <Download size={16} />
+              </HaloDriftButton>
+            ) : (
+              <HaloDriftButton to="/contact">
+                Request resume <ArrowUpRight size={16} />
+              </HaloDriftButton>
+            )}
           </div>
-          {managedResume ? (
-            <a
-              className="btn btn--primary"
-              href={managedResume}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Download PDF <Download size={16} />
-            </a>
-          ) : __HAS_RESUME__ ? (
-            <a
-              className="btn btn--primary"
-              href={RESUME_PDF}
-              download="Johnson-Pedia-Resume.pdf"
-            >
-              Download PDF <Download size={16} />
-            </a>
-          ) : (
-            <Link className="btn btn--primary" to="/contact">
-              Request resume <ArrowUpRight size={16} />
-            </Link>
-          )}
-        </div>
+        </Reveal>
         <div className="resume-block">
           <Reveal>
             <p className="label">Education</p>
@@ -77,17 +82,22 @@ export default function ResumePage() {
               <GraduationCap size={23} /> Academic background
             </h2>
           </Reveal>
-          <article className="resume-entry">
-            <div>
-              <h3>B.Tech Food Science</h3>
-              <p>
-                Ladoke Akintola University of Technology (LAUTECH), Ogbomoso.
-              </p>
-            </div>
-            <div className="resume-entry__meta">
-              <span>Second Class Upper (2:1)</span>
-            </div>
-          </article>
+          <Reveal delay={0.08}>
+            <article
+              className="resume-entry interactive-card"
+              onPointerMove={handleCardPointerMove}
+            >
+              <div>
+                <h3>B.Tech Food Science</h3>
+                <p>
+                  Ladoke Akintola University of Technology (LAUTECH), Ogbomoso.
+                </p>
+              </div>
+              <div className="resume-entry__meta">
+                <span>Second Class Upper (2:1)</span>
+              </div>
+            </article>
+          </Reveal>
         </div>
         <div className="resume-block">
           <Reveal>
@@ -100,10 +110,15 @@ export default function ResumePage() {
             "Automated OMR Evaluation — computer vision research",
             "Yorùbá Tone Restoration — sequence-to-sequence NLP",
             "Jarvis — local-first Windows voice assistant (in progress)",
-          ].map((item) => (
-            <div className="resume-simple-row" key={item}>
-              {item}
-            </div>
+          ].map((item, idx) => (
+            <Reveal key={item} delay={Math.min(idx * 0.05, 0.25)}>
+              <div
+                className="resume-simple-row interactive-card"
+                onPointerMove={handleCardPointerMove}
+              >
+                {item}
+              </div>
+            </Reveal>
           ))}
         </div>
         <div className="resume-bottom">

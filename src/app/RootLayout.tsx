@@ -10,8 +10,6 @@ export default function RootLayout() {
   const mainRef = useRef<HTMLElement>(null);
   const isFirstRender = useRef(true);
 
-  // On route change: reset scroll and move focus to <main> so keyboard and
-  // screen-reader users start at the top of the new page.
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
@@ -23,19 +21,19 @@ export default function RootLayout() {
 
   return (
     <>
-    <ParticleField />
-    <div className="site-shell">
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <Navbar />
-      <main id="main" ref={mainRef} tabIndex={-1} className="site-main">
-        <PageTransition>
-          <Outlet />
-        </PageTransition>
-      </main>
-      <Footer />
-    </div>
+      <ParticleField />
+      <div className="site-shell">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main" ref={mainRef} tabIndex={-1} className="site-main">
+          <PageTransition>
+            <Outlet />
+          </PageTransition>
+        </main>
+        <Footer />
+      </div>
     </>
   );
 }

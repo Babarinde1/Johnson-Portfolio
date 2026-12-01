@@ -1,34 +1,54 @@
-import { defineConfig, loadEnv } from "vite";
-import react from "@vitejs/plugin-react";
-import fs from "node:fs";
-import path from "node:path";
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import fs from 'fs';
+import path from 'path';
+import {defineConfig} from 'vite';
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), "VITE_");
-  const site = env.VITE_SITE_URL?.replace(/\/$/, "");
+const ROOT_DIR = import.meta.dirname;
+
+export default defineConfig(() => {
   return {
+    define: {
+      __HAS_RESUME__: JSON.stringify(
+        fs.existsSync(path.resolve(ROOT_DIR, 'public/Johnson-Pedia-Resume.pdf')),
+      ),
+      __HAS_PORTRAIT__: JSON.stringify(
+        fs.existsSync(path.resolve(ROOT_DIR, 'public/portrait.jpg')),
+      ),
+    },
     plugins: [
       react(),
+      tailwindcss(),
+      // Copies src/assets into dist/ so root-relative URLs like
+      // "/src/assets/images/..." (e.g. generate_image output) still resolve
+      // in production builds. Do not remove.
       {
-        // Absolute URLs for canonical and share tags are only added when VITE_SITE_URL is set.
-        name: "site-url-tags",
-        transformIndexHtml(html: string) {
-          if (!site) return html;
-          const tags = [
-            `<link rel="canonical" href="${site}/" />`,
-            `<meta property="og:url" content="${site}/" />`,
-            `<meta property="og:image" content="${site}/og-image.png" />`,
-            `<meta name="twitter:image" content="${site}/og-image.png" />`,
-          ].join("\n    ");
-          return html.replace("</head>", `  ${tags}\n  </head>`);
+        name: 'copy-unbundled-src-assets',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(ROOT_DIR, 'dist');
+          const srcAssets = path.resolve(ROOT_DIR, 'src/assets');
+          const distAssets = path.resolve(distDir, 'src/assets');
+          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
         },
       },
     ],
-    define: {
-      // The resume download is only shown if the PDF really exists.
-      __HAS_RESUME__: JSON.stringify(fs.existsSync(path.resolve("public/Johnson-Pedia-Resume.pdf"))),
-      // The About page shows a real photo only if public/portrait.jpg exists.
-      __HAS_PORTRAIT__: JSON.stringify(fs.existsSync(path.resolve("public/portrait.jpg"))),
+    resolve: {
+      alias: {
+        '@': path.resolve(ROOT_DIR, '.'),
+      },
+    },
+    server: {
+      // HMR is disabled in AI Studio via DISABLE_HMR env var.
+      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      hmr: process.env.DISABLE_HMR !== 'true',
+      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
+      watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
 });

@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../lib/usePageMeta";
+
 export default function NotFoundPage() {
   usePageMeta("Page not found", "This page does not exist.", { noindex: true });
   return (

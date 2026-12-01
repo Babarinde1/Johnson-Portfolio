@@ -1,46 +1,52 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Braces, Cpu, Orbit, Sparkles } from "lucide-react";
 import {
-  BrainCircuit,
-  AudioLines,
-  Eye,
-  Bot,
-  Database,
-  Workflow,
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Orbit,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import Reveal from "../components/motion/Reveal";
-import HeroRings from "../components/ui/HeroRings";
+import FaceWarp from "../components/ui/FaceWarp";
+import HaloDriftButton from "../components/ui/HaloDriftButton";
+import MoonlightLightRays from "../components/ui/MoonlightLightRays";
 import ProjectCard from "../components/ui/ProjectCard";
 import SkillsSection from "../components/ui/SkillsSection";
+import StackedFocusCards from "../components/ui/StackedFocusCards";
 import { useProjects } from "../features/projects/useProjects";
-import { usePageMeta } from "../lib/usePageMeta";
+import { safeHttpUrl } from "../lib/safeUrl";
 import { defaultSiteContent, fetchSiteContent } from "../lib/supabase-rest";
-
-function HeroOrb() {
-  return (
-    <div className="hero-visual" aria-label="Animated 3D rings spinning around a wireframe core, representing connected AI systems" role="img">
-      <div className="hero-visual__halo" />
-      <HeroRings />
-      <span className="hero-visual__label hero-visual__label--top">SYSTEMS / 01</span>
-      <span className="hero-visual__label hero-visual__label--bottom">BUILDING WITH INTENT</span>
-      <span className="hero-visual__cross hero-visual__cross--a">+</span><span className="hero-visual__cross hero-visual__cross--b">+</span>
-    </div>
-  );
-}
+import { usePageMeta } from "../lib/usePageMeta";
 
 export default function HomePage() {
   const reduce = useReducedMotion();
   const { projects } = useProjects();
   const [site, setSite] = useState(defaultSiteContent);
-  useEffect(() => { let active=true; fetchSiteContent().then(content=>{if(active)setSite(content);}); return ()=>{active=false;}; }, []);
-  usePageMeta("Home", "Johnson Pedia: AI/ML engineer building language technology, retrieval systems, and computer vision tools.");
+
+  useEffect(() => {
+    let active = true;
+    fetchSiteContent().then((content) => {
+      if (active) setSite(content);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  usePageMeta(
+    "Home",
+    "Johnson Pedia: AI/ML engineer building language technology, retrieval systems, and computer vision tools.",
+  );
+
   const featured = projects.filter((project) => project.featured);
+  const portraitSrc =
+    safeHttpUrl(site.portrait_url) ||
+    (__HAS_PORTRAIT__ ? "/portrait.jpg" : "/portrait-default.webp");
+
   return (
     <>
       <section className="hero">
-        <div className="hero__grid" aria-hidden="true" />
         <div className="container hero__inner">
           <motion.div
             className="hero__copy"
@@ -55,9 +61,9 @@ export default function HomePage() {
             <h1>{site.hero_title}</h1>
             <p className="hero__intro">{site.hero_intro}</p>
             <div className="hero__actions">
-              <Link className="btn btn--primary btn--large" to="/projects">
+              <HaloDriftButton to="/projects" size="lg">
                 Explore projects <ArrowUpRight size={17} />
-              </Link>
+              </HaloDriftButton>
               <Link className="btn btn--ghost btn--large" to="/resume">
                 View resume <ArrowRight size={16} />
               </Link>
@@ -77,13 +83,44 @@ export default function HomePage() {
               </div>
             </div>
           </motion.div>
+
           <motion.div
             className="hero__art"
-            initial={reduce ? false : { opacity: 0, scale: 0.92 }}
+            initial={reduce ? false : { opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
-            <HeroOrb />
+            <div className="hero-face-stage">
+              <div className="hero-face-stage__canvas">
+                <div className="hero-visual__halo" aria-hidden="true" />
+                <FaceWarp
+                  imageSrc={portraitSrc}
+                  defaultTheme="light"
+                  panel={false}
+                />
+                <span
+                  className="hero-visual__label hero-visual__label--top"
+                  aria-hidden="true"
+                >
+                  PORTRAIT / 2026
+                </span>
+                <span
+                  className="hero-visual__cross hero-visual__cross--a"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+                <span
+                  className="hero-visual__cross hero-visual__cross--b"
+                  aria-hidden="true"
+                >
+                  ✦
+                </span>
+              </div>
+              <p className="hero-face-stage__hint">
+                Drag to warp · Scroll to inflate · Double-click to morph
+              </p>
+            </div>
           </motion.div>
         </div>
         <div className="hero__bottom container">
@@ -95,6 +132,7 @@ export default function HomePage() {
       </section>
 
       <section className="section intro-section" id="selected-work">
+        <MoonlightLightRays />
         <div className="container intro-section__inner">
           <Reveal>
             <p className="label">A builder's mindset</p>
@@ -152,146 +190,12 @@ export default function HomePage() {
             </h2>
           </Reveal>
 
-          <div className="focus-grid">
-            <Reveal delay={0.05}>
-              <article className="focus-card">
-                <div className="focus-card__icon">
-                  <Braces size={22} />
-                </div>
-                <p className="label">01 / LANGUAGE</p>
-                <h3>Language AI & NLP</h3>
-                <p>
-                  Developing NLP systems for Yorùbá and other languages,
-                  focusing on tone restoration, translation, text understanding,
-                  and linguistic context.
-                </p>
-              </article>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <article className="focus-card">
-                <div className="focus-card__icon">
-                  <Sparkles size={22} />
-                </div>
-                <p className="label">02 / KNOWLEDGE</p>
-                <h3>RAG & Document Intelligence</h3>
-                <p>
-                  Building intelligent document systems that retrieve, organize,
-                  and generate answers from PDFs, private knowledge bases, and
-                  structured information.
-                </p>
-              </article>
-            </Reveal>
-
-            <Reveal delay={0.15}>
-              <article className="focus-card">
-                <div className="focus-card__icon">
-                  <Cpu size={22} />
-                </div>
-                <p className="label">03 / MACHINE LEARNING</p>
-                <h3>Applied Machine Learning</h3>
-                <p>
-                  Developing practical ML solutions involving classification,
-                  regression, predictive modelling, feature engineering, and
-                  model evaluation.
-                </p>
-              </article>
-            </Reveal>
-
-            <Reveal delay={0.2}>
-              <article className="focus-card">
-                <div className="focus-card__icon">
-                  <BrainCircuit size={22} />
-                </div>
-                <p className="label">04 / GENERATIVE AI</p>
-                <h3>LLMs & Model Fine-tuning</h3>
-                <p>
-                  Experimenting with open-source language models, prompt
-                  engineering, fine-tuning, quantization, and adapting
-                  foundation models to specialized tasks.
-                </p>
-              </article>
-            </Reveal>
-
-            <Reveal delay={0.25}>
-              <article className="focus-card">
-                <div className="focus-card__icon">
-                  <AudioLines size={22} />
-                </div>
-                <p className="label">05 / SPEECH TECHNOLOGY</p>
-                <h3>Speech AI & Audio Processing</h3>
-                <p>
-                  Exploring speech recognition, audio processing, speech-to-text
-                  systems, and voice-enabled applications for more natural
-                  human-computer interaction.
-                </p>
-              </article>
-            </Reveal>
-
-            <Reveal delay={0.3}>
-              <article className="focus-card">
-                <div className="focus-card__icon">
-                  <Eye size={22} />
-                </div>
-                <p className="label">06 / PERCEPTION</p>
-                <h3>Computer Vision</h3>
-                <p>
-                  Building image understanding systems involving object
-                  detection, image classification, OCR, document analysis, and
-                  automated visual inspection.
-                </p>
-              </article>
-            </Reveal>
-
-            <Reveal delay={0.35}>
-              <article className="focus-card">
-                <div className="focus-card__icon">
-                  <Bot size={22} />
-                </div>
-                <p className="label">07 / INTELLIGENT SYSTEMS</p>
-                <h3>AI Agents & Automation</h3>
-                <p>
-                  Designing AI-powered assistants and automation workflows that
-                  combine language models, tools, APIs, and local system
-                  capabilities to solve practical tasks.
-                </p>
-              </article>
-            </Reveal>
-
-            <Reveal delay={0.4}>
-              <article className="focus-card">
-                <div className="focus-card__icon">
-                  <Database size={22} />
-                </div>
-                <p className="label">08 / DATA & ANALYTICS</p>
-                <h3>Data Science & Model Evaluation</h3>
-                <p>
-                  Working with data preparation, exploratory analysis,
-                  experimentation, statistical insights, performance metrics,
-                  and techniques for improving model quality.
-                </p>
-              </article>
-            </Reveal>
-
-            <Reveal delay={0.45}>
-              <article className="focus-card">
-                <div className="focus-card__icon">
-                  <Workflow size={22} />
-                </div>
-                <p className="label">09 / ENGINEERING</p>
-                <h3>AI Deployment & MLOps</h3>
-                <p>
-                  Exploring model serving, API development, local inference,
-                  application integration, and engineering workflows for turning
-                  AI models into usable products.
-                </p>
-              </article>
-            </Reveal>
-          </div>
+          <StackedFocusCards />
         </div>
       </section>
 
       <section className="contact-band">
+        <MoonlightLightRays />
         <div className="container contact-band__inner">
           <Reveal>
             <p className="label">Have a problem worth building for?</p>
@@ -303,9 +207,9 @@ export default function HomePage() {
               Open to thoughtful collaborations, AI/ML opportunities, and
               conversations about language technology.
             </p>
-            <Link to="/contact" className="btn btn--primary btn--large">
+            <HaloDriftButton to="/contact" size="lg">
               Start a conversation <ArrowUpRight size={17} />
-            </Link>
+            </HaloDriftButton>
           </Reveal>
           <div className="contact-band__mark" aria-hidden="true">
             <Orbit />

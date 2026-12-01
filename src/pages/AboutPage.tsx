@@ -1,10 +1,13 @@
 import { ArrowUpRight, Code2, GraduationCap, Lightbulb } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Reveal from "../components/motion/Reveal";
+import LiquidRevealPortrait from "../components/ui/LiquidRevealPortrait";
 import SkillsSection from "../components/ui/SkillsSection";
-import { usePageMeta } from "../lib/usePageMeta";
-import { useEffect, useState } from "react";
+import { handleCardPointerMove } from "../lib/cardSpotlight";
+import { safeHttpUrl } from "../lib/safeUrl";
 import { defaultSiteContent, fetchSiteContent } from "../lib/supabase-rest";
+import { usePageMeta } from "../lib/usePageMeta";
 
 export default function AboutPage() {
   const [site, setSite] = useState(defaultSiteContent);
@@ -21,6 +24,10 @@ export default function AboutPage() {
     "About",
     "Babarinde Johnson Omotayo: a Food Science graduate building practical AI systems, language technology and computer vision tools.",
   );
+  const portrait =
+    safeHttpUrl(site.portrait_url) ||
+    (__HAS_PORTRAIT__ ? "/portrait.jpg" : "/portrait-default.webp");
+
   return (
     <div className="page-wrap">
       <section className="page-hero">
@@ -32,33 +39,18 @@ export default function AboutPage() {
               <span className="text-gradient">working software.</span>
             </h1>
             <p>
-              I’m Babarinde Johnson Omotayo, a developer focused on practical AI systems,
-              language technology, and tools that solve real problems.
+              I’m Babarinde Johnson Omotayo, a developer focused on practical AI
+              systems, language technology, and tools that solve real problems.
             </p>
           </Reveal>
         </div>
       </section>
       <section className="container about-intro">
         <Reveal>
-          {site.portrait_url ? (
-            <div className="portrait-placeholder portrait-photo">
-              <img
-                src={site.portrait_url}
-                alt="Portrait of Johnson Pedia"
-                width="640"
-                height="800"
-              />
-            </div>
-          ) : (
-            <div
-              className="portrait-placeholder"
-              role="img"
-              aria-label="Johnson Pedia monogram"
-            >
-              <div className="portrait-placeholder__ring" />
-              <div className="portrait-placeholder__initials">JP</div>
-            </div>
-          )}
+          <LiquidRevealPortrait
+            src={portrait}
+            alt="Portrait of Johnson Pedia"
+          />
         </Reveal>
         <Reveal>
           <p className="label">The journey</p>
@@ -87,7 +79,10 @@ export default function AboutPage() {
           </Reveal>
           <div className="focus-grid">
             <Reveal>
-              <article className="focus-card">
+              <article
+                className="focus-card interactive-card"
+                onPointerMove={handleCardPointerMove}
+              >
                 <div className="focus-card__icon">
                   <Code2 />
                 </div>
@@ -99,7 +94,10 @@ export default function AboutPage() {
               </article>
             </Reveal>
             <Reveal delay={0.08}>
-              <article className="focus-card">
+              <article
+                className="focus-card interactive-card"
+                onPointerMove={handleCardPointerMove}
+              >
                 <div className="focus-card__icon">
                   <Lightbulb />
                 </div>
@@ -111,7 +109,10 @@ export default function AboutPage() {
               </article>
             </Reveal>
             <Reveal delay={0.16}>
-              <article className="focus-card">
+              <article
+                className="focus-card interactive-card"
+                onPointerMove={handleCardPointerMove}
+              >
                 <div className="focus-card__icon">
                   <GraduationCap />
                 </div>
